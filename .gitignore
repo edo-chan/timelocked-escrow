@@ -9,6 +9,9 @@
 **/target/deploy/*.so
 **/target/deploy/*.json
 
+# Local databases
+/listener/signatures.db
+
 # Local database data
 /data/
 
