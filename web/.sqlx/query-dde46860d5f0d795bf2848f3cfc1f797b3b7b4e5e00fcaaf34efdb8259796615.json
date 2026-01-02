@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(*) as total, COALESCE(SUM(amount_lamports), 0)::BIGINT as volume\n        FROM escrows\n        WHERE ($1::timestamp IS NULL OR created_at >= $1)\n          AND ($2::timestamp IS NULL OR created_at <= $2)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "volume",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamp",
+        "Timestamp"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "dde46860d5f0d795bf2848f3cfc1f797b3b7b4e5e00fcaaf34efdb8259796615"
+}

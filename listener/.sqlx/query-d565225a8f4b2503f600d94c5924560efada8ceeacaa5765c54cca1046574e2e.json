@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO backfill_state (id, before_signature)\n        VALUES (1, $1)\n        ON CONFLICT (id) DO UPDATE SET before_signature = EXCLUDED.before_signature\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d565225a8f4b2503f600d94c5924560efada8ceeacaa5765c54cca1046574e2e"
+}

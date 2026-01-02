@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT signature\n        FROM signatures\n        WHERE dirty = TRUE\n        ORDER BY signature\n        LIMIT $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "signature",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "87458e33d275b8c73d03e6e0f0e43bfa096b742bb1ee8e7ce2d581287ea97e6e"
+}

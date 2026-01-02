@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE signatures\n        SET dirty = FALSE,\n            error_message = $2\n        WHERE signature = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6361f1ffe92a391b786db5b495369d2307fb354751057b15d570366855964349"
+}

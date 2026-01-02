@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT signature, idx, COALESCE(raw_data::text, '') as \"raw_data!\"\n            FROM raw_events\n            WHERE ($1::int4 IS NULL OR event_type = $1)\n            ORDER BY signature ASC, idx ASC\n            LIMIT $2\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "signature",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "idx",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "raw_data!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "77b53c045df9619472bcab59e05b58fbc015d28aeb033c8308f7e806b0d0f252"
+}

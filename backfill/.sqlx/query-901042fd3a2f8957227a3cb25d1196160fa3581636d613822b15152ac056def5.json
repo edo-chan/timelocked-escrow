@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO signatures (signature, dirty)\n            VALUES ($1, TRUE)\n            ON CONFLICT (signature) DO NOTHING\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "901042fd3a2f8957227a3cb25d1196160fa3581636d613822b15152ac056def5"
+}

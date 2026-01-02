@@ -1,0 +1,13 @@
+[package]
+name = "backfill"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+solana-client = "1.18"
+solana-sdk = "1.18"
+sqlx = { version = "0.7", default-features = false, features = ["runtime-tokio-rustls", "postgres", "macros"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt"] }

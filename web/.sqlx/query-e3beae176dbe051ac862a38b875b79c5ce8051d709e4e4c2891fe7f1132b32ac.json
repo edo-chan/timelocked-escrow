@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(*) as count\n        FROM escrows\n        WHERE ($1::timestamp IS NULL OR created_at >= $1)\n          AND ($2::timestamp IS NULL OR created_at <= $2)\n          AND cancelled_at IS NULL\n          AND withdrawn_at IS NULL\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamp",
+        "Timestamp"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e3beae176dbe051ac862a38b875b79c5ce8051d709e4e4c2891fe7f1132b32ac"
+}

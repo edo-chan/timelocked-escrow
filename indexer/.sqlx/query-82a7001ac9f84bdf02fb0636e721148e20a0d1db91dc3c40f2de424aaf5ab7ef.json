@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO raw_events (signature, idx, seed, event_type, raw_data)\n        VALUES ($1, $2, $3, $4, to_jsonb($5::text))\n        ON CONFLICT DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int4",
+        "Text",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "82a7001ac9f84bdf02fb0636e721148e20a0d1db91dc3c40f2de424aaf5ab7ef"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE raw_events\n        SET raw_data = to_jsonb($1::text)\n        WHERE signature = $2 AND idx = $3\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "139d7a16c7041e14f47f2946cf15645e7f9114a2b33e752f70e0313af144484c"
+}

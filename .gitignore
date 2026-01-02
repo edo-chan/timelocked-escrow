@@ -1,0 +1,18 @@
+# Rust
+/target/
+**/target/
+
+# Cargo
+**/Cargo.lock
+
+# Solana
+**/target/deploy/*.so
+**/target/deploy/*.json
+
+# Local database data
+/data/
+
+# IDE
+.DS_Store
+.idea/
+.vscode/

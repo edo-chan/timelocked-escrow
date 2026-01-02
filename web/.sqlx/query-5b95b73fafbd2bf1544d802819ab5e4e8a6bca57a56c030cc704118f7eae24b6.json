@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            e.seed,\n            e.depositor,\n            e.recipient,\n            e.amount_lamports,\n            e.created_at,\n            e.cancelled_at,\n            e.withdrawn_at,\n            NULLIF(\n                COALESCE(\n                    r.raw_data->'data'->>'unlock_time',\n                    (r.raw_data#>>'{}')::jsonb->'data'->>'unlock_time'\n                ),\n                ''\n            )::BIGINT as \"unlock_time?\"\n        FROM escrows e\n        LEFT JOIN raw_events r ON e.seed = r.seed AND r.event_type = 0\n        WHERE e.seed = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "seed",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "depositor",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "recipient",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "amount_lamports",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 5,
+        "name": "cancelled_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 6,
+        "name": "withdrawn_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 7,
+        "name": "unlock_time?",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "5b95b73fafbd2bf1544d802819ab5e4e8a6bca57a56c030cc704118f7eae24b6"
+}

@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT DATE(created_at) as day,\n               COUNT(*) as count,\n               COALESCE(SUM(amount_lamports), 0)::BIGINT as volume\n        FROM escrows\n        WHERE ($1::timestamp IS NULL OR created_at >= $1)\n          AND ($2::timestamp IS NULL OR created_at <= $2)\n        GROUP BY day\n        ORDER BY day\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "day",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 1,
+        "name": "count",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "volume",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamp",
+        "Timestamp"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "bbd1ab49c7c0080602d76b25a59538bb719fe3d0437d7ac6ff8d4da1e65260e7"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE escrows\n        SET cancelled_at = to_timestamp($1)\n        WHERE seed = $2 AND cancelled_at IS NULL AND withdrawn_at IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Float8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "87d789b2f2309d2fe51745f04271f10893a6f249e3ec44a937512ec28f7d1f3a"
+}
